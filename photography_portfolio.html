@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Photographer in Pune | Ramashankar Koshta</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#faf8f5;--warm:#fff9f4;--charcoal:#1e1c1a;--muted:#6b6560;--accent:#b8956a;--border:#e2ddd7;--nav-h:64px}
+html{scroll-behavior:smooth}
+body{font-family:'Georgia',serif;background:var(--cream);color:var(--charcoal);line-height:1.7;font-size:16px}
+a{text-decoration:none;color:inherit;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{cursor:pointer;font-family:inherit}
+
+/* ── ANNOUNCEMENT BAR ── */
+.ann-bar{background:var(--charcoal);color:#e8e0d5;text-align:center;padding:0.6rem 1rem;font-family:'Helvetica Neue',sans-serif;font-size:0.78rem;letter-spacing:0.08em}
+.ann-bar a{color:var(--accent);border-bottom:1px solid var(--accent)}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:var(--cream);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;gap:1rem}
+.nav-logo{font-size:1rem;letter-spacing:0.18em;text-transform:uppercase;font-family:'Helvetica Neue',sans-serif;font-weight:500}
+.nav-links{display:flex;gap:0;align-items:center;list-style:none}
+.nav-links li{position:relative}
+.nav-links a,.nav-links .nav-btn{display:block;padding:0.5rem 0.85rem;font-family:'Helvetica Neue',sans-serif;font-size:0.72rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--muted);background:none;border:none;transition:color 0.2s}
+.nav-links a:hover,.nav-links .nav-btn:hover{color:var(--charcoal)}
+.nav-links .nav-btn{display:flex;align-items:center;gap:4px}
+.nav-links .nav-btn::after{content:'▾';font-size:0.6rem}
+.dropdown{display:none;position:absolute;top:100%;left:0;background:var(--cream);border:1px solid var(--border);border-top:none;min-width:200px;z-index:300;flex-direction:column}
+.nav-links li:hover .dropdown{display:flex}
+.dropdown a{font-size:0.7rem;padding:0.7rem 1rem;border-bottom:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.dropdown a:last-child{border-bottom:none}
+.dropdown a:hover{background:var(--border);color:var(--charcoal)}
+.nav-commercial{font-size:0.7rem;padding:0.4rem 1rem;border:1px solid var(--charcoal);color:var(--charcoal);font-family:'Helvetica Neue',sans-serif;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.2s;white-space:nowrap}
+.nav-commercial:hover{background:var(--charcoal);color:var(--cream)}
+.hamburger{display:none;background:none;border:none;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{width:22px;height:1.5px;background:var(--charcoal);display:block;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--cream);z-index:400;padding:5rem 2rem 2rem;overflow-y:auto}
+.mobile-menu.open{display:block}
+.mobile-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;font-size:1.5rem;color:var(--charcoal)}
+.mobile-menu a,.mobile-menu .mob-section{display:block;padding:0.9rem 0;font-family:'Helvetica Neue',sans-serif;font-size:0.9rem;letter-spacing:0.15em;text-transform:uppercase;border-bottom:1px solid var(--border);color:var(--charcoal)}
+.mobile-sub{padding-left:1.5rem}
+.mobile-sub a{font-size:0.78rem;padding:0.5rem 0;border-bottom:none;color:var(--muted)}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── HOME ── */
+.hero-img{width:100%;height:calc(100vh - var(--nav-h) - 40px);max-height:800px;overflow:hidden;position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.hero-text{max-width:800px;margin:4rem auto;padding:0 2rem;text-align:center}
+.hero-text h1{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:400;margin-bottom:0.75rem;line-height:1.3}
+.hero-text h5{font-size:0.82rem;letter-spacing:0.18em;text-transform:uppercase;font-family:'Helvetica Neue',sans-serif;color:var(--muted);margin-bottom:2rem;font-weight:400}
+.hero-text p{font-family:'Helvetica Neue',sans-serif;font-size:0.93rem;color:var(--muted);line-height:1.9;margin-bottom:1rem}
+.hero-text strong{color:var(--charcoal);font-weight:500}
+
+/* gallery strip */
+.gallery-strip{max-width:1200px;margin:3rem auto;padding:0 2rem}
+.masonry{columns:3;column-gap:8px}
+.masonry-item{break-inside:avoid;margin-bottom:8px;overflow:hidden}
+.masonry-item .ph{background:var(--border);aspect-ratio:2/3;width:100%;display:block}
+.masonry-item:nth-child(3n+1) .ph{aspect-ratio:2/3}
+.masonry-item:nth-child(3n+2) .ph{aspect-ratio:3/4}
+.masonry-item:nth-child(3n) .ph{aspect-ratio:1/1}
+/* gradient placeholders */
+.g1{background:linear-gradient(160deg,#d4bfae,#a08070)}
+.g2{background:linear-gradient(150deg,#c5b8a8,#8a7060)}
+.g3{background:linear-gradient(170deg,#d0c8b8,#9a9080)}
+.g4{background:linear-gradient(140deg,#c8bfb0,#8c8070)}
+.g5{background:linear-gradient(155deg,#cfc5b5,#a09080)}
+.g6{background:linear-gradient(145deg,#d5c8b8,#b0a090)}
+.g7{background:linear-gradient(160deg,#c0b8a8,#808070)}
+.g8{background:linear-gradient(150deg,#d8cfc0,#b8a890)}
+.g9{background:linear-gradient(165deg,#ccc0af,#9a8878)}
+.g10{background:linear-gradient(140deg,#d2c8b8,#a89888)}
+.g11{background:linear-gradient(155deg,#bfb8aa,#907868)}
+.g12{background:linear-gradient(148deg,#d8d0c8,#b8b0a0)}
+
+.strip-btns{display:flex;justify-content:center;gap:1.5rem;margin:2.5rem 0;flex-wrap:wrap}
+.btn-outline{display:inline-block;padding:0.75rem 2rem;border:1px solid var(--charcoal);font-family:'Helvetica Neue',sans-serif;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--charcoal);background:transparent;transition:all 0.25s}
+.btn-outline:hover{background:var(--charcoal);color:var(--cream)}
+
+/* approach section */
+.approach{max-width:760px;margin:4rem auto;padding:0 2rem}
+.approach h4{font-size:1.05rem;letter-spacing:0.05em;margin-bottom:1.5rem;font-weight:400}
+.approach p{font-family:'Helvetica Neue',sans-serif;font-size:0.91rem;color:var(--muted);line-height:1.95;margin-bottom:1rem}
+.approach .btn-outline{margin-top:1rem}
+
+/* moments strip */
+.moments-strip{max-width:1200px;margin:3rem auto;padding:0 2rem}
+.moments-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.moment-item .ph{aspect-ratio:3/4;width:100%}
+
+/* wedding stories */
+.stories-section{max-width:1100px;margin:5rem auto;padding:0 2rem}
+.stories-section h4{font-size:1.05rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'Helvetica Neue',sans-serif;font-weight:400;margin-bottom:2.5rem;text-align:center}
+.stories-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+.story-card{cursor:pointer}
+.story-thumb{aspect-ratio:1/1;overflow:hidden;margin-bottom:1rem}
+.story-thumb .ph{transition:transform 0.4s}
+.story-card:hover .story-thumb .ph{transform:scale(1.04)}
+.story-card h2{font-size:1.1rem;font-weight:400;line-height:1.4;color:var(--charcoal)}
+.story-card h2:hover{color:var(--accent)}
+.load-more-wrap{text-align:center;margin:2.5rem 0}
+.load-more{background:none;border:1px solid var(--border);padding:0.7rem 2rem;font-family:'Helvetica Neue',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);transition:all 0.2s}
+.load-more:hover{border-color:var(--charcoal);color:var(--charcoal)}
+.stories-link{text-align:center;margin:1rem 0 3rem}
+.stories-link a{font-family:'Helvetica Neue',sans-serif;font-size:0.82rem;color:var(--accent);letter-spacing:0.1em;font-weight:500;border-bottom:1px solid var(--accent)}
+
+/* films section */
+.films-section{max-width:900px;margin:4rem auto;padding:0 2rem;text-align:center}
+.films-section h4{font-size:1.05rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'Helvetica Neue',sans-serif;font-weight:400;margin-bottom:1.5rem}
+.films-section p{font-family:'Helvetica Neue',sans-serif;font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:2rem}
+.video-wrap{position:relative;padding-bottom:56.25%;background:var(--charcoal);border-radius:2px;overflow:hidden}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;color:rgba(255,255,255,0.5);font-family:'Helvetica Neue',sans-serif;font-size:0.85rem;letter-spacing:0.1em}
+.play-btn{width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:rgba(255,255,255,0.6)}
+
+/* ── INNER PAGES SHARED ── */
+.page-hero{width:100%;height:60vh;max-height:600px;overflow:hidden;position:relative}
+.page-hero .ph{height:100%;width:100%}
+.page-hero-text{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);text-align:center;color:#fff;width:100%;padding:0 2rem}
+.page-hero-text h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:400;text-shadow:0 2px 20px rgba(0,0,0,0.4)}
+.page-content{max-width:1100px;margin:4rem auto;padding:0 2rem}
+
+/* PORTFOLIO grids */
+.port-grid{columns:2;column-gap:8px}
+.port-item{break-inside:avoid;margin-bottom:8px}
+.port-item .ph{width:100%}
+.port-item:nth-child(odd) .ph{aspect-ratio:2/3}
+.port-item:nth-child(even) .ph{aspect-ratio:3/4}
+.port-item:nth-child(5n) .ph{aspect-ratio:16/9;column-span:all;break-inside:avoid}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);padding:1.5rem 0}
+.faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Helvetica Neue',sans-serif;font-size:0.95rem;font-weight:500;letter-spacing:0.03em}
+.faq-q::after{content:'+';font-size:1.3rem;color:var(--accent);font-weight:400;transition:transform 0.3s}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-a{display:none;padding-top:1rem;font-family:'Helvetica Neue',sans-serif;font-size:0.88rem;color:var(--muted);line-height:1.95}
+.faq-item.open .faq-a{display:block}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;max-width:900px;margin:0 auto}
+.test-card{padding:2.5rem;border:1px solid var(--border);background:var(--warm)}
+.test-quote{font-size:2.5rem;color:var(--accent);line-height:0.5;margin-bottom:1.5rem;font-family:Georgia,serif}
+.test-card p{font-family:'Helvetica Neue',sans-serif;font-size:0.88rem;color:var(--muted);line-height:1.95;margin-bottom:1.5rem}
+.test-author{font-family:'Helvetica Neue',sans-serif;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--charcoal);font-weight:500}
+
+/* ABOUT */
+.about-wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start}
+.about-photo-wrap{position:sticky;top:calc(var(--nav-h) + 2rem)}
+.about-photo-box{aspect-ratio:3/4;background:linear-gradient(160deg,#d4bfae,#9a8070);border-radius:2px;position:relative;overflow:hidden}
+.about-photo-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;color:var(--muted);font-family:'Helvetica Neue',sans-serif;font-size:0.8rem}
+.about-text h1{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:400;margin-bottom:2rem;line-height:1.25}
+.about-text p{font-family:'Helvetica Neue',sans-serif;font-size:0.91rem;color:var(--muted);line-height:1.95;margin-bottom:1.2rem}
+
+/* CONTACT */
+.contact-wrap{max-width:700px;margin:0 auto;text-align:center}
+.contact-wrap h1{font-size:2rem;font-weight:400;margin-bottom:1rem}
+.contact-wrap > p{font-family:'Helvetica Neue',sans-serif;font-size:0.9rem;color:var(--muted);margin-bottom:2.5rem;line-height:1.9}
+.contact-form{text-align:left;display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:0.9rem 1rem;border:1px solid var(--border);background:var(--warm);font-family:'Helvetica Neue',sans-serif;font-size:0.88rem;color:var(--charcoal);outline:none;transition:border-color 0.25s;border-radius:0;-webkit-appearance:none}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--accent)}
+.contact-form textarea{min-height:130px;resize:vertical}
+.submit-btn{background:var(--charcoal);color:var(--cream);border:none;padding:1rem 3rem;font-family:'Helvetica Neue',sans-serif;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;transition:background 0.3s;align-self:flex-start}
+.submit-btn:hover{background:var(--accent)}
+.contact-details{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);text-align:center}
+.contact-details p{font-family:'Helvetica Neue',sans-serif;font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem}
+.contact-details a{color:var(--accent)}
+
+/* KIDS & FAMILY */
+.section-intro{max-width:700px;margin:0 auto 3rem;text-align:center}
+.section-intro h1{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;margin-bottom:1rem}
+.section-intro p{font-family:'Helvetica Neue',sans-serif;font-size:0.9rem;color:var(--muted);line-height:1.9}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(250,248,245,0.5);padding:4rem 2rem 2rem;margin-top:6rem}
+.footer-inner{max-width:1000px;margin:0 auto;text-align:center}
+.footer-logo{font-style:italic;font-size:1.2rem;color:rgba(250,248,245,0.7);letter-spacing:0.1em;margin-bottom:1rem;display:block}
+.footer-inner p{font-family:'Helvetica Neue',sans-serif;font-size:0.8rem;line-height:1.9;max-width:500px;margin:0 auto 2rem;color:rgba(250,248,245,0.45)}
+.footer-links{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.footer-links a{font-family:'Helvetica Neue',sans-serif;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(250,248,245,0.4);transition:color 0.2s}
+.footer-links a:hover{color:var(--accent)}
+.footer-copy{font-family:'Helvetica Neue',sans-serif;font-size:0.72rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;margin-top:1.5rem}
+
+/* success toast */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--charcoal);color:var(--cream);padding:1rem 1.5rem;font-family:'Helvetica Neue',sans-serif;font-size:0.85rem;z-index:999;opacity:0;pointer-events:none;transition:opacity 0.3s;border-left:3px solid var(--accent)}
+.toast.show{opacity:1}
+
+/* section labels */
+.sect-label{font-family:'Helvetica Neue',sans-serif;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:0.75rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links,.nav-commercial{display:none}
+  .hamburger{display:flex}
+  .masonry{columns:2}
+  .moments-grid{grid-template-columns:repeat(3,1fr)}
+  .stories-grid{grid-template-columns:1fr}
+  .test-grid{grid-template-columns:1fr}
+  .about-wrap{grid-template-columns:1fr}
+  .about-photo-wrap{position:static}
+  .form-row{grid-template-columns:1fr}
+  .port-grid{columns:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">2026 is booking fast! <a onclick="navigate('contact')">Get in touch now →</a></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="navigate('home')">Ramashankar Koshta</a>
+    <ul class="nav-links">
+      <li>
+        <button class="nav-btn">Portfolio</button>
+        <div class="dropdown">
+          <a onclick="navigate('couples-portraits')">Couples Portraits</a>
+          <a onclick="navigate('couple-moments')">Couple Moments</a>
+          <a onclick="navigate('family-moments')">Family Moments</a>
+          <a onclick="navigate('sangeet-cocktail')">Sangeet &amp; Cocktail</a>
+        </div>
+      </li>
+      <li><a onclick="navigate('stories')">Wedding Stories</a></li>
+      <li><a onclick="navigate('faq')">FAQ</a></li>
+      <li><a onclick="navigate('testimonials')">Kind Words</a></li>
+      <li><a onclick="navigate('about')">About Me</a></li>
+      <li><a onclick="navigate('contact')">Contact</a></li>
+      <li><a onclick="navigate('kids-family')">Kids &amp; Family</a></li>
+    </ul>
+    <a class="nav-commercial" href="#" onclick="alert('Commercial portfolio coming soon!')">Commercial Work ↗</a>
+    <button class="hamburger" onclick="toggleMobile()" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" onclick="toggleMobile()">✕</button>
+  <div class="mob-section">Portfolio</div>
+  <div class="mobile-sub">
+    <a onclick="navigate('couples-portraits');toggleMobile()">Couples Portraits</a>
+    <a onclick="navigate('couple-moments');toggleMobile()">Couple Moments</a>
+    <a onclick="navigate('family-moments');toggleMobile()">Family Moments</a>
+    <a onclick="navigate('sangeet-cocktail');toggleMobile()">Sangeet &amp; Cocktail</a>
+  </div>
+  <a onclick="navigate('stories');toggleMobile()">Wedding Stories</a>
+  <a onclick="navigate('faq');toggleMobile()">FAQ</a>
+  <a onclick="navigate('testimonials');toggleMobile()">Kind Words</a>
+  <a onclick="navigate('about');toggleMobile()">About Me</a>
+  <a onclick="navigate('contact');toggleMobile()">Contact</a>
+  <a onclick="navigate('kids-family');toggleMobile()">Kids &amp; Family</a>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- HOME PAGE -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero-img">
+    <div class="ph" style="background:linear-gradient(150deg,#c5b5a5 0%,#9a8878 35%,#7a6a5a 70%,#5a4a3a 100%);height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3rem">
+      <span style="font-family:'Helvetica Neue',sans-serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5)">Hero image — add your best wedding photo here</span>
+    </div>
+  </div>
+
+  <div class="hero-text">
+    <h1><strong>Wedding Photographer in Pune</strong><br>Documenting Authentic Wedding Stories</h1>
+    <h5>Honest · Authentic · Fun &amp; Real Wedding Moments</h5>
+    <p><strong>Hello, I'm Ramashankar.</strong></p>
+    <p>I am a wedding photographer based in Pune, working extensively across Mumbai and weddings all over India.</p>
+    <p>I believe marriage is powerful. It's emotional, layered and deeply human. What stays with us are not just the images, but the relationships and the moments that grow more meaningful with time. Your photographs should feel just as powerful decades from now as they do the first time you see them.</p>
+    <p>It does not matter how you look, how elaborate the décor is — grand celebration or intimate destination wedding. What matters is comfort. When there is trust between us, you stop performing for the camera. You simply live your wedding day.</p>
+  </div>
+
+  <!-- Couple Portraits strip -->
+  <div class="gallery-strip">
+    <div class="masonry">
+      <div class="masonry-item"><div class="ph g1"></div></div>
+      <div class="masonry-item"><div class="ph g2"></div></div>
+      <div class="masonry-item"><div class="ph g3"></div></div>
+      <div class="masonry-item"><div class="ph g4"></div></div>
+      <div class="masonry-item"><div class="ph g5"></div></div>
+      <div class="masonry-item"><div class="ph g6"></div></div>
+      <div class="masonry-item"><div class="ph g7"></div></div>
+      <div class="masonry-item"><div class="ph g8"></div></div>
+      <div class="masonry-item"><div class="ph g9"></div></div>
+    </div>
+  </div>
+  <div class="strip-btns">
+    <a class="btn-outline" onclick="navigate('couples-portraits')">View Couple Portraits</a>
+    <a class="btn-outline" onclick="navigate('stories')">Explore Wedding Stories</a>
+  </div>
+
+  <!-- Approach -->
+  <div class="approach">
+    <h4>My approach to wedding photography</h4>
+    <p>Every wedding has its own heartbeat. No matter what, we all have seen timelines get tossed out the window, emotions hit fast, and the light does whatever it wants. As a candid wedding photographer in Pune and Mumbai, my whole vibe is rooted in documentary storytelling rather than treating your day like a scripted movie set.</p>
+    <p>I'm there to catch those "blink-and-you-miss-it" moments — the secret winks and sudden laughs before they even fully unfold. When it's time for portraits, forget the stiff, Victorian-style posing. The best photos don't happen when I tell you to "tilt your chin 4.5 degrees to the left." They happen when you're actually having a blast and forget I'm even there.</p>
+    <p>You stay present in your day, and I'll handle the rest. It all comes down to trust — the more at ease we are with each other, the more honest and timeless your photos become.</p>
+    <a class="btn-outline" onclick="navigate('contact')">Let's talk about your story</a>
+  </div>
+
+  <!-- Moments strip -->
+  <div class="moments-strip">
+    <div class="moments-grid">
+      <div class="moment-item"><div class="ph g3"></div></div>
+      <div class="moment-item"><div class="ph g6"></div></div>
+      <div class="moment-item"><div class="ph g9"></div></div>
+      <div class="moment-item"><div class="ph g2"></div></div>
+      <div class="moment-item"><div class="ph g8"></div></div>
+      <div class="moment-item"><div class="ph g1"></div></div>
+      <div class="moment-item"><div class="ph g4"></div></div>
+      <div class="moment-item"><div class="ph g7"></div></div>
+      <div class="moment-item"><div class="ph g10"></div></div>
+      <div class="moment-item"><div class="ph g11"></div></div>
+    </div>
+  </div>
+  <div class="strip-btns">
+    <a class="btn-outline" onclick="navigate('family-moments')">View Real Moments</a>
+    <a class="btn-outline" onclick="navigate('stories')">Explore Wedding Stories</a>
+  </div>
+
+  <!-- Wedding Stories -->
+  <div class="stories-section">
+    <h4>Wedding Stories</h4>
+    <div class="stories-grid">
+      <div class="story-card" onclick="navigate('stories')">
+        <div class="story-thumb"><div class="ph g5" style="aspect-ratio:1/1"></div></div>
+        <h2>Priya &amp; Arjun's Maharashtrian Wedding at Pandit Farms, Pune</h2>
+      </div>
+      <div class="story-card" onclick="navigate('stories')">
+        <div class="story-thumb"><div class="ph g11" style="aspect-ratio:1/1"></div></div>
+        <h2>Playful Pre-Wedding Photography Outside Pune | Sneha &amp; Rohan's Story</h2>
+      </div>
+      <div class="story-card" onclick="navigate('stories')">
+        <div class="story-thumb"><div class="ph g3" style="aspect-ratio:1/1"></div></div>
+        <h2>Aditi &amp; Vikram's Destination Wedding in Goa</h2>
+      </div>
+      <div class="story-card" onclick="navigate('stories')">
+        <div class="story-thumb"><div class="ph g8" style="aspect-ratio:1/1"></div></div>
+        <h2>Meera &amp; Dev – Tamil Brahmin Wedding at Ecovillage, Pune</h2>
+      </div>
+    </div>
+    <div class="load-more-wrap"><button class="load-more">Load More</button></div>
+    <div class="stories-link"><a onclick="navigate('stories')">Explore more real wedding stories →</a></div>
+  </div>
+
+  <!-- Films -->
+  <div class="films-section">
+    <h4>Wedding Films</h4>
+    <p>Wedding films are an integral part of my wedding coverage, thoughtfully complementing photography. Every film stays true to my style — authentic, honest and completely about you.</p>
+    <div class="video-wrap">
+      <div class="video-placeholder">
+        <div class="play-btn">▶</div>
+        <span>Wedding Film — Add your Vimeo/YouTube embed here</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- COUPLES PORTRAITS -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page" id="page-couples-portraits">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Portfolio</span>
+    <h1>Couple Portraits</h1>
+    <p>Intimate, natural portraits that capture the connection between two people — made in beautiful light, without the stiff posing.</p>
+  </div>
+  <div class="page-content">
+    <div class="port-grid">
+      <div class="port-item"><div class="ph g1" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g2" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g3" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g4" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g5" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g6" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g7" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g8" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g9" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g10" style="aspect-ratio:3/4"></div></div>
+    </div>
+    <div class="strip-btns"><a class="btn-outline" onclick="navigate('contact')">Book a Session</a></div>
+  </div>
+</div>
+
+<!-- COUPLE MOMENTS -->
+<div class="page" id="page-couple-moments">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Portfolio</span>
+    <h1>Couple Moments</h1>
+    <p>Candid, unposed moments between couples during their ceremony — real emotions, real connections.</p>
+  </div>
+  <div class="page-content">
+    <div class="port-grid">
+      <div class="port-item"><div class="ph g4" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g7" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g2" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g9" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g5" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g11" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g1" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g8" style="aspect-ratio:2/3"></div></div>
+    </div>
+    <div class="strip-btns"><a class="btn-outline" onclick="navigate('contact')">Book a Session</a></div>
+  </div>
+</div>
+
+<!-- FAMILY MOMENTS -->
+<div class="page" id="page-family-moments">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Portfolio</span>
+    <h1>Family Moments</h1>
+    <p>Tears, hugs, laughter — the raw and beautiful moments shared between families on the most important day.</p>
+  </div>
+  <div class="page-content">
+    <div class="port-grid">
+      <div class="port-item"><div class="ph g6" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g3" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g10" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g1" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g8" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g5" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g12" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g4" style="aspect-ratio:3/4"></div></div>
+    </div>
+    <div class="strip-btns"><a class="btn-outline" onclick="navigate('contact')">Book a Session</a></div>
+  </div>
+</div>
+
+<!-- SANGEET & COCKTAIL -->
+<div class="page" id="page-sangeet-cocktail">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Portfolio</span>
+    <h1>Sangeet &amp; Cocktail</h1>
+    <p>The energy, the colours, the dance — pre-wedding celebrations documented in full spirit and joy.</p>
+  </div>
+  <div class="page-content">
+    <div class="port-grid">
+      <div class="port-item"><div class="ph g9" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g2" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g7" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g11" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g3" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g6" style="aspect-ratio:3/4"></div></div>
+    </div>
+    <div class="strip-btns"><a class="btn-outline" onclick="navigate('contact')">Book a Session</a></div>
+  </div>
+</div>
+
+<!-- WEDDING STORIES -->
+<div class="page" id="page-stories">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Blog</span>
+    <h1>Wedding Stories</h1>
+    <p>Full coverage of real weddings — with complete galleries and the story behind each day.</p>
+  </div>
+  <div class="page-content">
+    <div class="stories-grid">
+      <div class="story-card"><div class="story-thumb"><div class="ph g5" style="aspect-ratio:1/1"></div></div><h2>Priya &amp; Arjun's Maharashtrian Wedding at Pandit Farms, Pune</h2></div>
+      <div class="story-card"><div class="story-thumb"><div class="ph g11" style="aspect-ratio:1/1"></div></div><h2>Playful Pre-Wedding Photography Outside Pune | Sneha &amp; Rohan's Story</h2></div>
+      <div class="story-card"><div class="story-thumb"><div class="ph g3" style="aspect-ratio:1/1"></div></div><h2>Aditi &amp; Vikram's Destination Wedding in Goa</h2></div>
+      <div class="story-card"><div class="story-thumb"><div class="ph g8" style="aspect-ratio:1/1"></div></div><h2>Meera &amp; Dev – Tamil Brahmin Wedding at Ecovillage, Pune</h2></div>
+      <div class="story-card"><div class="story-thumb"><div class="ph g2" style="aspect-ratio:1/1"></div></div><h2>Ananya &amp; Nikhil's Bengali Wedding at Kolkata</h2></div>
+      <div class="story-card"><div class="story-thumb"><div class="ph g7" style="aspect-ratio:1/1"></div></div><h2>Riya &amp; Aakash's Intimate Garden Wedding in Lonavala</h2></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="page-faq">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Questions</span>
+    <h1>Frequently Asked Questions</h1>
+  </div>
+  <div class="page-content">
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">How do I book you for my wedding?</div>
+        <div class="faq-a">The best way is to reach out via the <a onclick="navigate('contact')" style="color:var(--accent)">contact page</a>. I'll respond within 24 hours to schedule a call where we can chat about your day and see if we're a good fit.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How far in advance should I book?</div>
+        <div class="faq-a">Most couples book 6–12 months in advance, especially for peak wedding season (Nov–Feb). I sometimes have late openings, so it's always worth reaching out even if your date is close.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you travel for weddings outside Pune?</div>
+        <div class="faq-a">Absolutely. I work extensively across Mumbai and have photographed weddings all over India — Goa, Udaipur, Jaipur, Kolkata, and more. Destination weddings are welcome too!</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How many photographs will we receive?</div>
+        <div class="faq-a">For a full wedding day, you can expect between 600–1000 carefully edited images delivered in high resolution via an online gallery.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does editing take?</div>
+        <div class="faq-a">Edited images are typically delivered within 4–6 weeks of your wedding. I take my time with post-processing — I want every image to feel timeless.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you offer wedding films as well?</div>
+        <div class="faq-a">Yes! Wedding films are an integral part of my coverage. Films are thoughtfully made to complement the photography — authentic, emotional, and completely you.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is your photography style?</div>
+        <div class="faq-a">Documentary / candid storytelling. I believe the best moments happen when you forget I'm there. I blend into the day and photograph it as it unfolds — real, emotional, unposed.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can we meet before booking?</div>
+        <div class="faq-a">100%. A video call or in-person meeting is actually something I encourage before any booking. It helps both of us understand if we're the right fit — comfort is everything in wedding photography.</div>
+      </div>
+    </div>
+    <div class="strip-btns" style="margin-top:3rem"><a class="btn-outline" onclick="navigate('contact')">Still have questions? Get in touch</a></div>
+  </div>
+</div>
+
+<!-- KIND WORDS -->
+<div class="page" id="page-testimonials">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Testimonials</span>
+    <h1>Kind Words</h1>
+    <p>What couples say about working together.</p>
+  </div>
+  <div class="page-content">
+    <div class="test-grid">
+      <div class="test-card"><div class="test-quote">"</div><p>The photos from our wedding are simply breathtaking. Every emotion, every candid laugh — captured perfectly. We treasure this album forever.</p><span class="test-author">— Priya &amp; Arjun</span></div>
+      <div class="test-card"><div class="test-quote">"</div><p>We were so nervous in front of the camera but [Name] made us feel completely at ease. The images feel so natural and alive — exactly how we felt that day.</p><span class="test-author">— Sneha &amp; Rohan</span></div>
+      <div class="test-card"><div class="test-quote">"</div><p>I cannot count the number of times I've gone back to look at our wedding album. Every time I open it, I relive every moment. Truly priceless work.</p><span class="test-author">— Meera &amp; Dev</span></div>
+      <div class="test-card"><div class="test-quote">"</div><p>We hired [Name] for our destination wedding in Goa and couldn't have made a better decision. The photos are stunning and the experience was seamless.</p><span class="test-author">— Aditi &amp; Vikram</span></div>
+      <div class="test-card"><div class="test-quote">"</div><p>What I loved most is that the photos look candid and real — not staged at all. That's what I always wanted and exactly what we got.</p><span class="test-author">— Ananya &amp; Nikhil</span></div>
+      <div class="test-card"><div class="test-quote">"</div><p>From the very first call to the final gallery delivery — an absolute joy to work with. Our family keeps asking who the photographer was!</p><span class="test-author">— Riya &amp; Aakash</span></div>
+    </div>
+    <div class="strip-btns"><a class="btn-outline" onclick="navigate('contact')">Book your wedding</a></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="page-content">
+    <div class="about-wrap">
+      <div class="about-photo-wrap">
+        <div class="about-photo-box">
+          <div class="about-photo-inner">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Your photo here
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="sect-label">About me</span>
+        <h1>Hello, I'm Ramashankar Koshta — a wedding photographer based in Pune</h1>
+        <p>I started photographing weddings because I was endlessly fascinated by the spectrum of human emotion that unfolds in a single day. Joy, nervousness, relief, love, grief, laughter — often all within a few minutes of each other.</p>
+        <p>Over the years, I've photographed over 200 weddings across India — from intimate home ceremonies to grand destination celebrations. But the approach stays the same: quiet, observant, never intrusive.</p>
+        <p>I believe that to make photographs that feel real, I need to be trusted. And to be trusted, I need to be easy to be around. That's why I invest time getting to know every couple before their wedding day.</p>
+        <p>My style is rooted in documentary photography. I'm drawn to light, to expressions that last half a second, to the details that no one else notices. I don't believe in over-directing or over-posing. I believe in presence.</p>
+        <p>Outside of weddings, I also shoot kids & family portraits, commercial food, and interiors. I'm based in Pune and available across India and internationally.</p>
+        <a class="btn-outline" onclick="navigate('contact')">Let's talk about your wedding</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="page-content">
+    <div class="contact-wrap">
+      <span class="sect-label">Get in touch</span>
+      <h1>Let's talk about your wedding</h1>
+      <p>I'd love to hear about your day. Fill in the form below and I'll get back to you within 24 hours. You can also reach me directly via email or WhatsApp.</p>
+      <div class="contact-form" id="contact-form">
+        <div class="form-row">
+          <input type="text" id="cf-name" placeholder="Your name" required>
+          <input type="email" id="cf-email" placeholder="Email address" required>
+        </div>
+        <input type="text" id="cf-date" placeholder="Wedding date (if fixed)">
+        <input type="text" id="cf-venue" placeholder="Wedding venue / city">
+        <select id="cf-type">
+          <option value="" disabled selected>Type of wedding</option>
+          <option>Maharashtrian wedding</option>
+          <option>Tamil Brahmin wedding</option>
+          <option>Bengali wedding</option>
+          <option>Destination wedding</option>
+          <option>Intimate / small wedding</option>
+          <option>Pre-wedding shoot</option>
+          <option>Kids &amp; family shoot</option>
+          <option>Other</option>
+        </select>
+        <textarea id="cf-msg" placeholder="Tell me a little about your wedding and what you're looking for..."></textarea>
+        <button class="submit-btn" id="submit-btn" onclick="submitForm()">Send Message</button>
+        <div id="form-error" style="display:none;color:#c0392b;font-family:'Helvetica Neue',sans-serif;font-size:0.85rem;margin-top:0.5rem"></div>
+      </div>
+      <div class="contact-details">
+        <p>Email: <a href="mailto:ramashankar@gmail.com">ramashankar@gmail.com</a></p>
+        <p>WhatsApp: <a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a></p>
+        <p>Based in Pune · Available across India &amp; internationally</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KIDS & FAMILY -->
+<div class="page" id="page-kids-family">
+  <div class="section-intro" style="padding:4rem 2rem 1rem">
+    <span class="sect-label">Sessions</span>
+    <h1>Kids &amp; Family</h1>
+    <p>Natural, joyful portraits of families and children — photographed outdoors, at home, or in a setting that feels most like you.</p>
+  </div>
+  <div class="page-content">
+    <div class="port-grid">
+      <div class="port-item"><div class="ph g12" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g10" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g5" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g3" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g7" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g2" style="aspect-ratio:2/3"></div></div>
+      <div class="port-item"><div class="ph g9" style="aspect-ratio:3/4"></div></div>
+      <div class="port-item"><div class="ph g4" style="aspect-ratio:2/3"></div></div>
+    </div>
+    <div class="strip-btns"><a class="btn-outline" onclick="navigate('contact')">Book a Family Session</a></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">[Your Name]</span>
+    <p>A wedding photographer based in Pune, creating honest and emotionally grounded imagery that preserves real moments and human connection — documenting weddings across Pune, Mumbai, and destinations throughout India.</p>
+    <div class="footer-links">
+      <a onclick="navigate('couples-portraits')">Portfolio</a>
+      <a onclick="navigate('stories')">Wedding Stories</a>
+      <a onclick="navigate('faq')">FAQ</a>
+      <a onclick="navigate('testimonials')">Kind Words</a>
+      <a onclick="navigate('about')">About</a>
+      <a onclick="navigate('contact')">Contact</a>
+      <a onclick="navigate('kids-family')">Kids &amp; Family</a>
+    </div>
+    <div class="footer-copy">© 2026 [Your Name]. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Message sent! I'll be in touch within 24 hours.</div>
+
+<script>
+const pages={
+  'home':'page-home',
+  'couples-portraits':'page-couples-portraits',
+  'couple-moments':'page-couple-moments',
+  'family-moments':'page-family-moments',
+  'sangeet-cocktail':'page-sangeet-cocktail',
+  'stories':'page-stories',
+  'faq':'page-faq',
+  'testimonials':'page-testimonials',
+  'about':'page-about',
+  'contact':'page-contact',
+  'kids-family':'page-kids-family'
+};
+
+function navigate(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const target=document.getElementById(pages[p]);
+  if(target){target.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+}
+
+function toggleMobile(){
+  const m=document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+}
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',function(){
+    const item=this.closest('.faq-item');
+    item.classList.toggle('open');
+  });
+});
+
+// ── Replace this URL with your Render backend URL after deployment ──
+const BACKEND_URL = 'https://ramashankar-koshta-backend.onrender.com';
+
+async function submitForm(){
+  const n  = document.getElementById('cf-name').value.trim();
+  const e  = document.getElementById('cf-email').value.trim();
+  const err= document.getElementById('form-error');
+  const btn= document.getElementById('submit-btn');
+  err.style.display='none';
+
+  if(!n||!e){
+    err.textContent='Please fill in your name and email.';
+    err.style.display='block';
+    return;
+  }
+
+  btn.textContent='Sending...';
+  btn.disabled=true;
+
+  try{
+    const res = await fetch(BACKEND_URL+'/enquiry',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name:       n,
+        email:      e,
+        weddingDate:document.getElementById('cf-date').value.trim(),
+        venue:      document.getElementById('cf-venue').value.trim(),
+        weddingType:document.getElementById('cf-type').value,
+        message:    document.getElementById('cf-msg').value.trim(),
+      })
+    });
+    const data = await res.json();
+    if(data.success){
+      const t=document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'),5000);
+      document.getElementById('cf-name').value='';
+      document.getElementById('cf-email').value='';
+      document.getElementById('cf-date').value='';
+      document.getElementById('cf-venue').value='';
+      document.getElementById('cf-msg').value='';
+      document.getElementById('cf-type').selectedIndex=0;
+    } else {
+      err.textContent = data.error||'Something went wrong. Please try again.';
+      err.style.display='block';
+    }
+  }catch(ex){
+    err.textContent='Could not connect to server. Please try again later.';
+    err.style.display='block';
+  }finally{
+    btn.textContent='Send Message';
+    btn.disabled=false;
+  }
+}
+
+document.querySelector('.load-more').addEventListener('click',function(){
+  this.textContent='No more stories to load';
+  this.disabled=true;
+  this.style.opacity='0.4';
+});
+</script>
+</body>
+</html>

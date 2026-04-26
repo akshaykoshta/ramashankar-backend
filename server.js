@@ -1,32 +1,26 @@
 // ─────────────────────────────────────────────
 //  Ramashankar Koshta — Enquiry Backend
-//  Node.js + Express + Nodemailer + Twilio
+//  Node.js + Express + Nodemailer (Email only)
 // ─────────────────────────────────────────────
 
 const express    = require('express');
 const cors       = require('cors');
 const nodemailer = require('nodemailer');
-const twilio     = require('twilio');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+app.use(cors({ origin: '*' }));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // ── Email transporter (Gmail SMTP) ──
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: process.env.GMAIL_USER,      // your Gmail: ramashankar@gmail.com
-    pass: process.env.GMAIL_APP_PASS,  // Gmail App Password (not your normal password)
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_APP_PASS,
   },
 });
-
-// ── Twilio client (WhatsApp) ──
-const twilioClient = twilio(
-  process.env.TWILIO_ACCOUNT_SID,
-  process.env.TWILIO_AUTH_TOKEN
-);
 
 // ── Health check ──
 app.get('/', (req, res) => res.send('Ramashankar Koshta — Backend running ✅'));
@@ -68,16 +62,16 @@ app.post('/enquiry', async (req, res) => {
     `*Message:* ${message || '—'}`;
 
   try {
-    // 1️⃣ Send Email
+    // 1️⃣ Send notification email to Ramashankar
     await transporter.sendMail({
       from: `"Wedding Enquiry" <${process.env.GMAIL_USER}>`,
-      to:   process.env.NOTIFY_EMAIL,   // email where you want notifications
+      to:   process.env.NOTIFY_EMAIL,
       replyTo: email,
       subject,
       html: htmlBody,
     });
 
-    // 2️⃣ Auto-reply to customer
+    // 2️⃣ Send auto-reply to the customer
     await transporter.sendMail({
       from: `"Ramashankar Koshta Photography" <${process.env.GMAIL_USER}>`,
       to:   email,
@@ -92,17 +86,10 @@ app.post('/enquiry', async (req, res) => {
       `,
     });
 
-    // 3️⃣ Send WhatsApp via Twilio
-    await twilioClient.messages.create({
-      from: 'whatsapp:' + process.env.TWILIO_WHATSAPP_FROM,  // e.g. whatsapp:+14155238886
-      to:   'whatsapp:' + process.env.YOUR_WHATSAPP_NUMBER,  // e.g. whatsapp:+919876543210
-      body: whatsappMsg,
-    });
-
     res.json({ success: true, message: 'Enquiry sent successfully!' });
 
   } catch (err) {
-    console.error('Error sending notification:', err);
+    console.error('Error sending email:', err);
     res.status(500).json({ success: false, error: 'Failed to send enquiry. Please try again.' });
   }
 });
