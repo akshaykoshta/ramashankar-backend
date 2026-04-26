@@ -27,7 +27,7 @@ app.get('/', (req, res) => res.send('Ramashankar Koshta — Backend running ✅'
 
 // ── Enquiry endpoint ──
 app.post('/enquiry', async (req, res) => {
-  const { name, email, weddingDate, venue, weddingType, message } = req.body;
+  const { name, email, phone, weddingDate, venue, weddingType, message } = req.body;
 
   if (!name || !email) {
     return res.status(400).json({ success: false, error: 'Name and email are required.' });
@@ -42,6 +42,7 @@ app.post('/enquiry', async (req, res) => {
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         <tr><td style="padding:8px 0;color:#6b6560;width:140px">Name</td><td style="padding:8px 0;color:#1e1c1a;font-weight:600">${name}</td></tr>
         <tr><td style="padding:8px 0;color:#6b6560">Email</td><td style="padding:8px 0"><a href="mailto:${email}" style="color:#b8956a">${email}</a></td></tr>
+        <tr><td style="padding:8px 0;color:#6b6560">Phone</td><td style="padding:8px 0"><a href="tel:${phone}" style="color:#b8956a">${phone || 'Not provided'}</a></td></tr>
         <tr><td style="padding:8px 0;color:#6b6560">Wedding Date</td><td style="padding:8px 0;color:#1e1c1a">${weddingDate || 'Not specified'}</td></tr>
         <tr><td style="padding:8px 0;color:#6b6560">Venue / City</td><td style="padding:8px 0;color:#1e1c1a">${venue || 'Not specified'}</td></tr>
         <tr><td style="padding:8px 0;color:#6b6560">Wedding Type</td><td style="padding:8px 0;color:#1e1c1a">${weddingType || 'Not specified'}</td></tr>
